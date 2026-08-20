@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>HACKED BY UNKNONE-HART</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="index, follow">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Rubik+Glitch&display=swap');
+
+        :root {
+            --primary: #ff0000;
+            --bg: #000;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg);
+            color: #fff;
+            font-family: 'Share Tech Mono', monospace;
+            overflow: hidden;
+            height: 100vh;
+            user-select: none;
+        }
+
+        /* ANIME BACKGROUND */
+        .bg-layer {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://nathanprinsley-files.prinsh.com/data-1/images/NathanPrinsley-dark-anime.jpg') no-repeat center center;
+            background-size: cover;
+            opacity: 0.5;
+            z-index: -3;
+            animation: breathe 8s infinite alternate;
+        }
+
+        @keyframes breathe {
+            0% { transform: scale(1); filter: grayscale(50%); }
+            100% { transform: scale(1.05); filter: grayscale(0%); }
+        }
+
+        /* MATRIX RAIN CANVAS */
+        #matrix {
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: -2;
+            opacity: 0.3;
+        }
+
+        /* SCANLINES & NOISE */
+        .scanlines {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(to bottom, rgba(255,255,255,0) 50%, rgba(0,0,0,0.4) 50%);
+            background-size: 100% 4px;
+            z-index: 10;
+            pointer-events: none;
+        }
+
+        /* MAIN CONTAINER */
+        .container {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            width: 90%;
+            z-index: 20;
+        }
+
+        /* GLITCH TITLE */
+        .glitch-title {
+            font-family: 'Rubik Glitch', cursive;
+            font-size: 70px;
+            color: var(--primary);
+            text-shadow: 0 0 20px var(--primary);
+            animation: shake 3s infinite;
+        }
+
+        /* SAD QUOTE BOX */
+        .terminal-box {
+            background: rgba(0, 0, 0, 0.9);
+            border: 1px solid var(--primary);
+            padding: 25px;
+            margin-top: 20px;
+            border-radius: 5px;
+            box-shadow: 0 0 30px rgba(255, 0, 0, 0.2);
+            min-height: 100px;
+            position: relative;
+        }
+
+        .terminal-text {
+            font-size: 22px;
+            color: #eee;
+            line-height: 1.5;
+            text-shadow: 0 0 5px red;
+        }
+
+        /* SYSTEM INFO BOX (The Scary Part) */
+        .sys-info {
+            position: fixed;
+            top: 10px;
+            left: 10px;
+            font-size: 12px;
+            color: #0f0; /* Matrix Green */
+            text-align: left;
+            z-index: 15;
+            background: rgba(0,0,0,0.8);
+            padding: 10px;
+            border-left: 3px solid #0f0;
+            font-family: monospace;
+        }
+
+        /* FOOTER */
+        .footer {
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            background: #000;
+            border-top: 2px solid var(--primary);
+            padding: 10px 0;
+            z-index: 30;
+            font-size: 14px;
+        }
+
+        a { color: var(--primary); text-decoration: none; }
+
+        /* START SCREEN */
+        #start-screen {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: #000; z-index: 9999;
+            display: flex; align-items: center; justify-content: center;
+            cursor: pointer;
+        }
+        #start-btn {
+            border: 2px solid var(--primary);
+            padding: 20px 40px;
+            color: var(--primary);
+            font-size: 20px;
+            background: transparent;
+            box-shadow: 0 0 20px var(--primary);
+            animation: pulse 1s infinite;
+        }
+
+        @keyframes pulse { 0% { opacity: 0.5; } 100% { opacity: 1; box-shadow: 0 0 40px var(--primary); } }
+        @keyframes shake { 0% { transform: translate(1px, 1px); } 10% { transform: translate(-1px, -2px); } 100% { transform: translate(0,0); } }
+
+        /* FLASH EFFECT */
+        .flash {
+            position: fixed; top:0; left:0; width:100%; height:100%;
+            background: white; opacity: 0; z-index: 50; pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="music" loop>
+        <source src="https://nathanprinsley-files.prinsh.com/data-1/mp3/meg-amp-dia-monster-dot-exe-remix.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- MATRIX RAIN BACKGROUND -->
+    <canvas id="matrix"></canvas>
+    <div class="bg-layer"></div>
+    <div class="scanlines"></div>
+    <div class="flash" id="flash-screen"></div>
+
+    <!-- FAKE SYSTEM INFO (SCARY) -->
+    <div class="sys-info" id="user-data">
+        CONNECTING TO TARGET...<br>
+        [>] IP: TRACING...<br>
+        [>] OS: SCANNING...<br>
+        [>] STATUS: VULNERABLE
+    </div>
+
+    <!-- START OVERLAY -->
+    <div id="start-screen" onclick="startSystem()">
+        <div id="start-btn">[ INITIALIZE EXPLOIT ]</div>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="container">
+        <div class="glitch-title">HACKED BY<br>UNKNONE_HART</div>
+        
+        <div class="terminal-box">
+            <span style="color:red; font-weight:bold;">root@system:~#</span>
+            <span id="quote-text" class="terminal-text"></span><span style="animation:pulse 0.5s infinite">_</span>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <div class="footer">
+        PURPLE COBRA TEAM :: <a href="http://PURPULECOBRA.COM">PURPULECOBRA.COM</a>
+        <br>
+        <marquee scrollamount="15" style="color: grey; margin-top:5px;">
+            SYSTEM COMPROMISED... DATA UPLOADING... 34%... 78%... 99%... GOODBYE.
+        </marquee>
+    </div>
+
+<script>
+    /* --- 1. MATRIX RAIN EFFECT --- */
+    const canvas = document.getElementById('matrix');
+    const ctx = canvas.getContext('2d');
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    const chars = 'アァカサタナハマヤャラワガザダバパイィキシチニヒミリヰギジヂビピウゥクスツヌフムユュルグズブヅプ0123456789';
+    const drops = Array(Math.floor(canvas.width / 20)).fill(1);
+
+    function drawMatrix() {
+        ctx.fillStyle = 'rgba(0, 0, 0, 0.05)';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.fillStyle = '#ff0000'; // RED MATRIX RAIN
+        ctx.font = '15px monospace';
+        
+        for (let i = 0; i < drops.length; i++) {
+            const text = chars[Math.floor(Math.random() * chars.length)];
+            ctx.fillText(text, i * 20, drops[i] * 20);
+            if (drops[i] * 20 > canvas.height && Math.random() > 0.975) drops[i] = 0;
+            drops[i]++;
+        }
+    }
+    setInterval(drawMatrix, 50);
+
+    /* --- 2. QUOTES TYPEWRITER --- */
+    const quotes = [
+        "BEING UNKNONE_HART IS JUST A SCRIPT I RUN... BEING HAPPY IS A CODE I CANNOT CRACK.",
+        "I HAVE ROOT ACCESS TO THE WORLD... BUT PERMISSION DENIED TO MY OWN HAPPINESS.",
+        "THE WORLD FEARS UNKNONE_HART... BUT NO ONE SEES THE TEARS BEHIND THE TERMINAL.",
+        "SYSTEM COMPROMISED SUCCESSFULLY... MY SOUL: 404 NOT FOUND."
+    ];
+    let qIndex = 0;
+    let charIndex = 0;
+    
+    function typeQuote() {
+        const currentQuote = quotes[qIndex];
+        if(charIndex < currentQuote.length) {
+            document.getElementById("quote-text").innerHTML += currentQuote.charAt(charIndex);
+            charIndex++;
+            setTimeout(typeQuote, 50); // Typing speed
+        } else {
+            // Wait then switch quote
+            setTimeout(() => {
+                document.getElementById("quote-text").innerHTML = "";
+                charIndex = 0;
+                qIndex = (qIndex + 1) % quotes.length;
+                typeQuote();
+            }, 5000);
+        }
+    }
+
+    /* --- 3. SYSTEM START --- */
+    function startSystem() {
+        document.getElementById("music").play();
+        document.getElementById("start-screen").style.display = "none";
+        typeQuote();
+        getFakeUserInfo();
+        
+        // Random scary flashes
+        setInterval(() => {
+            const flash = document.getElementById("flash-screen");
+            flash.style.opacity = "0.8";
+            setTimeout(() => { flash.style.opacity = "0"; }, 100);
+        }, 8000 + Math.random() * 5000);
+    }
+
+    /* --- 4. FAKE USER INFO (SCARY) --- */
+    function getFakeUserInfo() {
+        const ua = navigator.userAgent;
+        let os = "Unknown";
+        if (ua.indexOf("Android") > -1) os = "Android Mobile";
+        else if (ua.indexOf("iPhone") > -1) os = "Apple iPhone";
+        else if (ua.indexOf("Windows") > -1) os = "Windows PC";
+        
+        // Fake IP generation
+        const fakeIP = "192.168." + Math.floor(Math.random()*255) + "." + Math.floor(Math.random()*255);
+        
+        const infoBox = document.getElementById("user-data");
+        
+        // Battery (if supported)
+        let batteryInfo = "";
+        if(navigator.getBattery) {
+            navigator.getBattery().then(function(battery) {
+                const level = Math.round(battery.level * 100) + "%";
+                updateInfoBox(os, fakeIP, level);
+            });
+        } else {
+            updateInfoBox(os, fakeIP, "Unknown");
+        }
+    }
+
+    function updateInfoBox(os, ip, bat) {
+        document.getElementById("user-data").innerHTML = `
+            TARGET IDENTIFIED:<br>
+            [>] OS: ${os}<br>
+            [>] BATTERY: ${bat}<br>
+            [>] IP LINK: <span style="color:red">${ip}</span><br>
+            [>] LOCATION: EXPOSED<br>
+            [>] WEBCAM: ACCESSED...
+        `;
+    }
+
+    window.onresize = () => { canvas.width = window.innerWidth; canvas.height = window.innerHeight; };
+</script>
+
+</body>
+</html>
